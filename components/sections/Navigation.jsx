@@ -1,38 +1,55 @@
-import { Button } from "@/components/ui/button"
-import { Download } from "lucide-react"
-import Link from "next/link"
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { site } from "@/lib/site";
+
+const links = [
+  { href: "/#work", label: "Work" },
+  { href: "/#about", label: "About" },
+  { href: "/#experience", label: "Experience" },
+  { href: "/#contact", label: "Contact" },
+];
 
 export default function Navigation() {
-    return (
-        <nav className="fixed top-0 z-50 w-full border-b border-gray-800 bg-gray-950/80 backdrop-blur-md">
-            <div className="px-6 md:px-20 py-4">
-                <div className="flex items-center justify-between">
-                    <div className="text-xl font-bold text-blue-400">{"<Abdishakoor />"}</div>
-                    <div className="items-center hidden space-x-8 md:flex">
-                        <Link href="#about" className="text-gray-300 transition-colors hover:text-blue-400">
-                            About
-                        </Link>
-                        <Link href="#experience" className="text-gray-300 transition-colors hover:text-blue-400">
-                            Experience
-                        </Link>
-                        <Link href="#projects" className="text-gray-300 transition-colors hover:text-blue-400">
-                            Projects
-                        </Link>
-                        <Link href="#contact" className="text-gray-300 transition-colors hover:text-blue-400">
-                            Contact
-                        </Link>
-                    </div>
-                    <Link href="/ABDISHAKOOR-HASSAN-CV-2025.pdf" target="_blank" download>
-                        <Button
-                            variant="outline"
-                            className="text-blue-400 bg-transparent border-blue-400 hover:bg-blue-400 hover:text-gray-950 cursor-pointer"
-                        >
-                            <Download className="w-4 h-4 mr-2" />
-                            Resume
-                        </Button>
-                    </Link>
-                </div>
-            </div>
-        </nav>
-    )
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-50 border-b-2 border-ink bg-paper">
+      <nav className="wrap flex items-center justify-between py-3">
+        <Link href="/" className="font-mono font-bold">
+          {"<Abdishakoor />"}
+        </Link>
+        <div className="hidden items-center gap-8 md:flex">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="font-medium hover:underline underline-offset-4">
+              {link.label}
+            </Link>
+          ))}
+          <a href={site.cv} download className="btn py-2">Download CV</a>
+        </div>
+        <button
+          type="button"
+          className="btn py-2 md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "Close" : "Menu"}
+        </button>
+      </nav>
+      {open && (
+        <div id="mobile-menu" className="border-t-2 border-ink bg-white md:hidden">
+          <div className="wrap flex flex-col py-2">
+            {links.map((link) => (
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="py-3 text-lg font-semibold">
+                {link.label}
+              </Link>
+            ))}
+            <a href={site.cv} download className="py-3 text-lg font-semibold">Download CV</a>
+          </div>
+        </div>
+      )}
+    </header>
+  );
 }
